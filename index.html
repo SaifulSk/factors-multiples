@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ICSE Factors & Multiples Challenge Pro</title>
+  
+  <!-- KaTeX for high-performance math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --success: #10b981;
+      --error: #ef4444;
+      --bg-dark: #0f172a;
+      --panel-bg: rgba(30, 41, 59, 0.7);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 100%);
+      color: var(--text-main);
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Background particles canvas */
+    #celebrationCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand svg {
+      width: 32px;
+      height: 32px;
+      fill: var(--primary);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #a5b4fc 0%, #6366f1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .audio-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .audio-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .container {
+      max-width: 960px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px;
+      box-sizing: border-box;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .grid-dashboard {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .grid-dashboard {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--panel-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    /* Setting Panel Form Elements */
+    .settings-panel {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-grow: 1;
+      min-width: 140px;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    select {
+      background: #1e293b;
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    /* Stats Board Grid */
+    .stats-card {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-tile {
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      position: relative;
+    }
+
+    .stat-tile label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+
+    .stat-tile.streak-tile .stat-value {
+      color: #fb923c;
+    }
+
+    .stat-tile.badge-tile {
+      grid-column: span 2;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+    }
+
+    .stat-tile.badge-tile .stat-value {
+      background: linear-gradient(to right, #a5b4fc, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 1.2rem;
+    }
+
+    /* Challenge Zone Progress bar */
+    .progress-wrapper {
+      margin-bottom: 24px;
+    }
+
+    .progress-bar-bg {
+      height: 8px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #6366f1, #a855f7);
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Main Board Components */
+    .challenge-panel h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-top: 0;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    /* Options & Grid Layout */
+    .options-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .option-btn {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      text-align: left;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: var(--primary);
+      transform: translateX(4px);
+    }
+
+    .option-badge {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    /* Interactive Grid Boards */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .grid-btn {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      aspect-ratio: 1;
+      font-size: 1.15rem;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .grid-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: #a5b4fc;
+    }
+
+    .grid-btn.selected {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border-color: #34d399;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+      transform: scale(0.95);
+    }
+
+    /* Interactive State Feedbacks */
+    .feedback-banner {
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 15px;
+      display: none;
+      animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slideDown {
+      0% { opacity: 0; transform: translateY(-10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .feedback-banner.correct {
+      display: block;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+    }
+
+    .feedback-banner.wrong {
+      display: block;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #f87171;
+    }
+
+    .feedback-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-explanation {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text-main);
+      background: rgba(0, 0, 0, 0.25);
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 10px;
+      border-left: 3px solid currentColor;
+    }
+
+    /* Primary and utility CTA Buttons */
+    .action-btn-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #059669;
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* Info Guide Box */
+    .keyboard-legend {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 15px;
+    }
+
+    kbd {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-family: monospace;
+      color: var(--text-main);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: auto;
+      border-top: 1px solid var(--card-border);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="celebrationCanvas"></canvas>
+
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 24 24">
+        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/>
+      </svg>
+      <h1>ICSE Factors & Multiples Challenge</h1>
+    </div>
+    <div class="header-actions">
+      <button class="audio-btn" id="audioToggleBtn" onclick="toggleAudio()" aria-label="Toggle Audio">
+        <span id="audioIcon">🔊</span> Sound: On
+      </button>
+    </div>
+  </header>
+
+  <div class="container">
+    
+    <!-- Controls Layout -->
+    <div class="card settings-panel">
+      <div class="form-group">
+        <label for="mode">🎯 Gameplay Mode</label>
+        <select id="mode" onchange="newQuestion()">
+          <option value="mcq">Multiple Choice Grid</option>
+          <option value="grid">Interactive Grid Picker</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="difficulty">⚡ Difficulty Bound</label>
+        <select id="difficulty" onchange="newQuestion()">
+          <option value="20">Easy (Up to 20)</option>
+          <option value="50">Medium (Up to 50)</option>
+          <option value="100" selected>Hard (Up to 100)</option>
+          <option value="500">Expert (Up to 500)</option>
+        </select>
+      </div>
+      <div>
+        <button class="btn btn-primary" onclick="newQuestion()">
+          Skip Challenge ⏭️
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats & Progression Row -->
+    <div class="grid-dashboard">
+      <div class="card challenge-panel">
+        <div class="progress-wrapper">
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="bar"></div>
+          </div>
+        </div>
+        
+        <h2 id="question">Preparing your mathematical task...</h2>
+        
+        <div id="answers"></div>
+        
+        <div class="action-btn-row" id="controlRow">
+          <!-- Contextual Submit / Next buttons injected here -->
+        </div>
+
+        <div id="feedback" class="feedback-banner"></div>
+        
+        <div class="keyboard-legend">
+          <span><kbd>1</kbd> - <kbd>4</kbd> Choose Options</span>
+          <span><kbd>Enter</kbd> Confirm Choice</span>
+          <span><kbd>Space</kbd> / <kbd>N</kbd> Next Challenge</span>
+        </div>
+      </div>
+
+      <!-- Live Rank and Progress Panel -->
+      <div class="card stats-card">
+        <div class="stat-tile">
+          <label>Score</label>
+          <div class="stat-value" id="score">0</div>
+        </div>
+        <div class="stat-tile streak-tile">
+          <label>Streak 🔥</label>
+          <div class="stat-value" id="streak">0</div>
+        </div>
+        <div class="stat-tile">
+          <label>Question Count</label>
+          <div class="stat-value" id="qno">1</div>
+        </div>
+        <div class="stat-tile badge-tile">
+          <label>ICSE Badge Earned</label>
+          <div class="stat-value" id="badge">Beginner 🎯</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    
+  </footer>
+
+  <script>
+    // System Variables
+    let score = 0;
+    let streak = 0;
+    let qno = 1;
+    let currentAnswer = [];
+    let audioEnabled = true;
+    let soundContext = null;
+
+    // Confetti Engine
+    const canvas = document.getElementById('celebrationCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.size = Math.random() * 6 + 4;
+        this.speedX = Math.random() * 6 - 3;
+        this.speedY = Math.random() * -6 - 4;
+        this.color = `hsl(${Math.random() * 360}, 85%, 60%)`;
+        this.gravity = 0.2;
+        this.opacity = 1;
+      }
+      update() {
+        this.speedY += this.gravity;
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.opacity -= 0.015;
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.opacity;
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function triggerCelebration() {
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
+      for (let i = 0; i < 45; i++) {
+        particles.push(new Particle(centerX, centerY - 100));
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.opacity > 0);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // Sound Synthesizer via Web Audio
+    function playAudio(type) {
+      if (!audioEnabled) return;
+      try {
+        if (!soundContext) {
+          soundContext = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (soundContext.state === 'suspended') {
+          soundContext.resume();
+        }
+        
+        const osc = soundContext.createOscillator();
+        const gain = soundContext.createGain();
+        osc.connect(gain);
+        gain.connect(soundContext.destination);
+
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(330, soundContext.currentTime); // Mi
+          osc.frequency.setValueAtTime(440, soundContext.currentTime + 0.08); // La
+          osc.frequency.setValueAtTime(660, soundContext.currentTime + 0.16); // Mi high
+          gain.gain.setValueAtTime(0.12, soundContext.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, soundContext.currentTime + 0.35);
+          osc.start();
+          osc.stop(soundContext.currentTime + 0.35);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, soundContext.currentTime); 
+          osc.frequency.linearRampToValueAtTime(110, soundContext.currentTime + 0.3);
+          gain.gain.setValueAtTime(0.12, soundContext.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, soundContext.currentTime + 0.35);
+          osc.start();
+          osc.stop(soundContext.currentTime + 0.35);
+        }
+      } catch (err) {
+        console.warn('Audio synthesis failed to initialize:', err);
+      }
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      const btn = document.getElementById('audioToggleBtn');
+      if (audioEnabled) {
+        btn.innerHTML = `🔊 Sound: On`;
+        btn.style.opacity = '1';
+      } else {
+        btn.innerHTML = `🔇 Sound: Off`;
+        btn.style.opacity = '0.6';
+      }
+    }
+
+    // Interactive audio auto-initiator for browser compliance
+    function initAudioOnUserInteraction() {
+      const resumeAudio = () => {
+        if (soundContext && soundContext.state === 'suspended') {
+          soundContext.resume();
+        }
+        window.removeEventListener('click', resumeAudio);
+        window.removeEventListener('keydown', resumeAudio);
+        window.removeEventListener('touchstart', resumeAudio);
+      };
+      window.addEventListener('click', resumeAudio);
+      window.addEventListener('keydown', resumeAudio);
+      window.addEventListener('touchstart', resumeAudio);
+    }
+    initAudioOnUserInteraction();
+
+    // Helper Math Algorithms
+    function factors(n) {
+      let a = [];
+      for (let i = 1; i <= n; i++) {
+        if (n % i === 0) a.push(i);
+      }
+      return a;
+    }
+    
+    function gcd(a, b) {
+      while (b) {
+        [a, b] = [b, a % b];
+      }
+      return a;
+    }
+    
+    function lcm(a, b) {
+      return (a * b) / gcd(a, b);
+    }
+    
+    function rand(a, b) {
+      return Math.floor(Math.random() * (b - a + 1)) + a;
+    }
+
+    function shuffle(a) {
+      return [...a].sort(() => Math.random() - 0.5);
+    }
+
+    // Modern Rank System
+    function updateUI() {
+      document.getElementById('score').textContent = score;
+      document.getElementById('streak').textContent = streak;
+      document.getElementById('qno').textContent = qno;
+
+      let progressPct = ((qno - 1) % 10) * 10;
+      if (progressPct === 0 && qno > 1) progressPct = 100;
+      document.getElementById('bar').style.width = `${progressPct}%`;
+
+      let badge = "Beginner 🎯";
+      if (score >= 50)  badge = "Factor Finder 🔍";
+      if (score >= 120) badge = "Multiple Master 🔢";
+      if (score >= 220) badge = "HCF Hero 🛡️";
+      if (score >= 350) badge = "LCM Legend 🏆";
+      if (score >= 500) badge = "Number Ninja 🥷";
+      document.getElementById('badge').textContent = badge;
+    }
+
+    // Targeted KaTeX scanning for better event-listener performance
+    function renderLaTexContent() {
+      if (typeof renderMathInElement === 'function') {
+        const challengePanel = document.querySelector('.challenge-panel');
+        if (challengePanel) {
+          renderMathInElement(challengePanel, {
+            delimiters: [
+              {left: "$$", right: "$$", display: true},
+              {left: "$", right: "$", display: false}
+            ],
+            throwOnError: false
+          });
+        }
+      }
+    }
+
+    // Setup Next Turn
+    function newQuestion() {
+      const fb = document.getElementById('feedback');
+      fb.style.display = 'none';
+      fb.className = 'feedback-banner';
+      fb.innerHTML = '';
+
+      let max = parseInt(document.getElementById('difficulty').value);
+      let mode = document.getElementById('mode').value;
+
+      document.getElementById('controlRow').innerHTML = '';
+
+      if (mode === 'mcq') {
+        setupMcq(max);
+      } else {
+        setupGrid(max);
+      }
+      renderLaTexContent();
+    }
+
+    // 1. Setup MCQ Questions
+    function setupMcq(max) {
+      let type = rand(1, 4);
+      let q = document.getElementById('question');
+      let ansContainer = document.getElementById('answers');
+      ansContainer.className = 'options-container';
+      ansContainer.innerHTML = '';
+
+      let correctVal, options = [], questionText = "", explanationText = "";
+
+      if (type === 1) {
+        // Factor Counts
+        let n = rand(6, max);
+        let list = factors(n);
+        correctVal = list.length;
+        questionText = `How many unique positive factors does the number $${n}$ have?`;
+        
+        options = [correctVal, correctVal + 1, Math.max(1, correctVal - 1), correctVal + 2];
+        
+        // Dynamic step-by-step math helper explanations
+        let factorPairs = [];
+        for (let i = 1; i <= Math.sqrt(n); i++) {
+          if (n % i === 0) {
+            let companion = n / i;
+            if (i === companion) {
+              factorPairs.push(`$${i} \\times ${i} = ${n}$`);
+            } else {
+              factorPairs.push(`$${i} \\times ${companion} = ${n}$`);
+            }
+          }
+        }
+        explanationText = `To find the factors of $${n}$, we find all pairs of numbers that multiply to $${n}$:<br>` + 
+          factorPairs.join(', ') + `<br>` +
+          `Thus, the complete factors of $${n}$ are: $${list.join(', ')}$ (a total of $${correctVal}$ factors).`;
+      } 
+      else if (type === 2) {
+        // HCF
+        let a = rand(4, Math.min(max, 45));
+        let b = rand(4, Math.min(max, 45));
+        while (a === b) {
+          b = rand(4, Math.min(max, 45));
+        }
+        correctVal = gcd(a, b);
+        questionText = `Find the HCF (Highest Common Factor) of $${a}$ and $${b}$.`;
+        
+        options = [correctVal, correctVal + 1, correctVal + 2, Math.max(1, correctVal - 1)];
+        
+        let factorsA = factors(a);
+        let factorsB = factors(b);
+        let commonFactors = factorsA.filter(x => factorsB.includes(x));
+        
+        explanationText = `Let's list the factors of both numbers:<br>` +
+          `• Factors of $${a}$: $${factorsA.join(', ')}$<br>` +
+          `• Factors of $${b}$: $${factorsB.join(', ')}$<br>` +
+          `• Common shared divisors: $${commonFactors.join(', ')}$<br>` +
+          `The highest common factor (HCF) is the largest number in the common factors list, which is $${correctVal}$.`;
+      } 
+      else if (type === 3) {
+        // LCM
+        let a = rand(3, 12);
+        let b = rand(3, 12);
+        while (a === b) {
+          b = rand(3, 12);
+        }
+        correctVal = lcm(a, b);
+        questionText = `Determine the LCM (Lowest Common Multiple) of $${a}$ and $${b}$.`;
+        
+        options = [correctVal, correctVal + a, correctVal + b, Math.max(a, correctVal - a)];
+        
+        let multiplesA = [];
+        for (let i = 1; i <= 6; i++) multiplesA.push(a * i);
+        let multiplesB = [];
+        for (let i = 1; i <= 6; i++) multiplesB.push(b * i);
+        
+        explanationText = `Let's find the multiples of both numbers:<br>` +
+          `• Multiples of $${a}$: $${multiplesA.join(', ')}, \\dots$<br>` +
+          `• Multiples of $${b}$: $${multiplesB.join(', ')}, \\dots$<br>` +
+          `The smallest positive multiple shared by both lists is $${correctVal}$ (since $${a} \\times ${correctVal/a} = ${correctVal}$ and $${b} \\times ${correctVal/b} = ${correctVal}$).`;
+      } 
+      else {
+        // Pick Multiple
+        let n = rand(3, Math.min(max, 25));
+        correctVal = n * rand(2, 6);
+        questionText = `Which of the following numbers is a proper multiple of $${n}$?`;
+        
+        options = [correctVal, correctVal + 1, correctVal + 2, correctVal - 1];
+        
+        explanationText = `A multiple of $${n}$ is any integer divided by $${n}$ with zero remainder.<br>` +
+          `Checking the correct option: $${correctVal} \\div ${n} = ${correctVal / n}$ (perfectly divisible).<br>` +
+          `Therefore, $${correctVal}$ is a multiple of $${n}$ ($${n} \\times ${correctVal / n} = ${correctVal}$).`;
+      }
+
+      // Render the mathematical question text directly to the heading element!
+      q.innerHTML = questionText;
+
+      // Safeguard against duplicates
+      options = [...new Set(options)].slice(0, 4);
+      while (options.length < 4) {
+        let randVal = correctVal + rand(2, 10);
+        if (!options.includes(randVal)) options.push(randVal);
+      }
+      options = shuffle(options);
+
+      options.forEach((op, idx) => {
+        let btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span>$${op}$</span> <span class="option-badge">Key ${idx+1}</span>`;
+        btn.onclick = () => verifyMcq(op, correctVal, explanationText);
+        ansContainer.appendChild(btn);
+      });
+    }
+
+    function verifyMcq(selected, correct, explanation) {
+      document.querySelectorAll('.option-btn').forEach(btn => btn.disabled = true);
+
+      const fb = document.getElementById('feedback');
+      let isCorrect = selected === correct;
+
+      if (isCorrect) {
+        score += 10;
+        streak++;
+        fb.className = 'feedback-banner correct';
+        fb.innerHTML = `
+          <div class="feedback-title">✅ Correct Choice!</div>
+          <div>Excellent math skill. You earned $+10$ points.</div>
+          <div class="feedback-explanation">${explanation}</div>
+        `;
+        playAudio('correct');
+        triggerCelebration();
+      } else {
+        streak = 0;
+        fb.className = 'feedback-banner wrong';
+        fb.innerHTML = `
+          <div class="feedback-title">❌ Incorrect Attempt</div>
+          <div>The correct answer was $${correct}$.</div>
+          <div class="feedback-explanation">${explanation}</div>
+        `;
+        playAudio('wrong');
+      }
+
+      qno++;
+      updateUI();
+      renderLaTexContent();
+
+      // Show Action to continue
+      const ctrl = document.getElementById('controlRow');
+      ctrl.innerHTML = `
+        <button class="btn btn-primary" onclick="newQuestion()">
+          Proceed to Next Challenge 🚀 (Press Space)
+        </button>
+      `;
+    }
+
+    // 2. Setup Interactive Grid Mode
+    let gridSelectedNumbers = [];
+    function setupGrid(max) {
+      let q = document.getElementById('question');
+      let ansContainer = document.getElementById('answers');
+      ansContainer.className = 'grid-container';
+      ansContainer.innerHTML = '';
+
+      gridSelectedNumbers = [];
+      let isFactorGame = Math.random() < 0.5;
+      let targetNum, maxRange;
+      let explanation = "";
+
+      if (isFactorGame) {
+        targetNum = rand(12, Math.min(max, 60));
+        maxRange = targetNum;
+        currentAnswer = factors(targetNum);
+        q.innerHTML = `Select <span style="color:#10b981">ALL</span> positive factors of the value $${targetNum}$`;
+        
+        let factorPairs = [];
+        for (let i = 1; i <= Math.sqrt(targetNum); i++) {
+          if (targetNum % i === 0) {
+            let companion = targetNum / i;
+            if (i === companion) {
+              factorPairs.push(`$${i} \\times ${i} = ${targetNum}$`);
+            } else {
+              factorPairs.push(`$${i} \\times ${companion} = ${targetNum}$`);
+            }
+          }
+        }
+        explanation = `To find the factors of $${targetNum}$, we find all pairs of integers that multiply to $${targetNum}$:<br>` +
+          factorPairs.join(', ') + `<br>` +
+          `The complete list of factors for $${targetNum}$ is: $${currentAnswer.join(', ')}$`;
+      } else {
+        let base = rand(3, 12);
+        maxRange = rand(24, Math.min(max, 60));
+        currentAnswer = [];
+        for (let i = 1; i <= maxRange; i++) {
+          if (i % base === 0) currentAnswer.push(i);
+        }
+        q.innerHTML = `Select <span style="color:#10b981">ALL</span> multiples of $${base}$ up to the limit of $${maxRange}$`;
+        
+        let derivations = [];
+        for (let i = 1; i <= Math.floor(maxRange / base); i++) {
+          derivations.push(`$${base} \\times ${i} = ${base * i}$`);
+        }
+        explanation = `Multiples of $${base}$ are calculated by multiplying $${base}$ by counting numbers ($1, 2, 3, \\dots$):<br>` +
+          derivations.join(', ') + `<br>` +
+          `Thus, the multiples up to $${maxRange}$ are: $${currentAnswer.join(', ')}$`;
+      }
+
+      for (let i = 1; i <= maxRange; i++) {
+        let btn = document.createElement('button');
+        btn.className = 'grid-btn';
+        btn.textContent = i;
+        btn.onclick = () => {
+          btn.classList.toggle('selected');
+          if (gridSelectedNumbers.includes(i)) {
+            gridSelectedNumbers = gridSelectedNumbers.filter(x => x !== i);
+          } else {
+            gridSelectedNumbers.push(i);
+          }
+        };
+        ansContainer.appendChild(btn);
+      }
+
+      // Add Verify buttons
+      const ctrl = document.getElementById('controlRow');
+      ctrl.innerHTML = `
+        <button class="btn btn-success" id="submitGridBtn" onclick="verifyGrid('${explanation}')">
+          Verify Chosen Numbers ✔️ (Press Enter)
+        </button>
+      `;
+    }
+
+    function verifyGrid(explanation) {
+      const fb = document.getElementById('feedback');
+      
+      // Compare answers sorting
+      let sortedSelected = [...gridSelectedNumbers].sort((a,b) => a-b);
+      let sortedCorrect = [...currentAnswer].sort((a,b) => a-b);
+      
+      let isCorrect = JSON.stringify(sortedSelected) === JSON.stringify(sortedCorrect);
+
+      // Disable grid selections
+      document.querySelectorAll('.grid-btn').forEach(btn => btn.disabled = true);
+      const submitBtn = document.getElementById('submitGridBtn');
+      if (submitBtn) submitBtn.disabled = true;
+
+      if (isCorrect) {
+        score += 15;
+        streak++;
+        fb.className = 'feedback-banner correct';
+        fb.innerHTML = `
+          <div class="feedback-title">🎉 Perfect Match!</div>
+          <div>You discovered all correct values! You earned $+15$ points.</div>
+          <div class="feedback-explanation">${explanation}</div>
+        `;
+        playAudio('correct');
+        triggerCelebration();
+      } else {
+        streak = 0;
+        fb.className = 'feedback-banner wrong';
+        fb.innerHTML = `
+          <div class="feedback-title">❌ Incorrect Set Selected</div>
+          <div>Some elements were missed or wrongly selected.</div>
+          <div class="feedback-explanation">${explanation}</div>
+        `;
+        playAudio('wrong');
+      }
+
+      qno++;
+      updateUI();
+      renderLaTexContent();
+
+      // Show Action to continue
+      const ctrl = document.getElementById('controlRow');
+      ctrl.innerHTML = `
+        <button class="btn btn-primary" onclick="newQuestion()">
+          Proceed to Next Challenge 🚀 (Press Space)
+        </button>
+      `;
+    }
+
+    // Accessibility Global Hotkeys
+    window.addEventListener('keydown', (e) => {
+      // Avoid shortcuts when tweaking standard select elements
+      if (document.activeElement && document.activeElement.tagName === 'SELECT') {
+        return;
+      }
+
+      // Number selection for MCQ Mode
+      if (['1', '2', '3', '4'].includes(e.key)) {
+        const opts = document.querySelectorAll('.option-btn');
+        if (opts.length >= parseInt(e.key) && !opts[0].disabled) {
+          opts[parseInt(e.key) - 1].click();
+        }
+      }
+      
+      // Enter submits Grid or advances
+      if (e.key === 'Enter') {
+        const gridSubmit = document.getElementById('submitGridBtn');
+        if (gridSubmit && !gridSubmit.disabled) {
+          gridSubmit.click();
+        } else {
+          const nextBtn = document.querySelector('.action-btn-row .btn-primary');
+          if (nextBtn) nextBtn.click();
+        }
+      }
+
+      // Space or N advances
+      if (e.key === ' ' || e.key.toLowerCase() === 'n') {
+        if (e.key === ' ') e.preventDefault();
+        const nextBtn = document.querySelector('.action-btn-row .btn-primary');
+        if (nextBtn) {
+          nextBtn.click();
+        }
+      }
+    });
+
+    // Boot App initialization
+    updateUI();
+    newQuestion();
+  </script>
+</body>
+</html>
